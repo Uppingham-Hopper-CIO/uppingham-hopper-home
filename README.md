@@ -1,24 +1,31 @@
-# Uppingham Hopper Home
+# Uppingham Hopper Website
 
-make a placeholder website called Uppingham Hopper
+Community website for the **Uppingham Hopper** — a free community bus service connecting Uppingham, Rutland, operated by **Uppingham First** and run by volunteer drivers.
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/d447bf73-d0cb-4f5c-8095-d57429ef8334).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Getting Started
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+## Configuration
+
+Set the following environment variables in `.env` (or as GitHub Actions repository secrets for deployment):
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_GOOGLE_DRIVE_API_KEY` | Google Drive API key used by the Documents page |
+| `VITE_GOOGLE_DRIVE_FOLDER_ID` | Root Google Drive folder ID containing Hopper document subfolders (e.g. Timetables, Leaflets, Newsletters) |
+| `VITE_DATADOG_APPLICATION_ID` | Optional Datadog RUM Application ID |
+| `VITE_DATADOG_CLIENT_TOKEN` | Optional Datadog RUM Client Token |
+
+You can also hardcode `ROOT_FOLDER_ID` directly in `src/pages/Documents.tsx` or Datadog credentials in `src/main.tsx` if preferred.
+
+## Tech Stack
+
+- Vite
+- TypeScript
+- React
+- shadcn/ui
+- Tailwind CSS
